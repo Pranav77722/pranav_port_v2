@@ -4,7 +4,7 @@ import { ProjectStrip } from '@/components/home/ProjectStrip'
 
 export default function Home() {
   return (
-    <main className="w-full block overflow-x-hidden">
+    <main className="w-full block overflow-x-clip">
       {/* Hero Section — Spline rendered dynamically inside Hero */}
       <Hero />
 
@@ -23,16 +23,16 @@ export default function Home() {
           >
             Let&apos;s build something extraordinary together.
           </h2>
-          <div className="mt-8 flex justify-center gap-4 flex-wrap">
+          <div className="mt-10 flex justify-center gap-4 flex-wrap">
             <a
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-[var(--color-border)] text-sm text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] hover:border-[var(--color-border-hover)] transition-all rounded"
+              className="inline-flex items-center gap-2 px-7 py-3.5 border border-white/15 bg-white/[0.03] text-sm font-medium text-[var(--color-text-primary)] hover:bg-white/[0.08] hover:border-emerald-400/40 transition-all rounded-full"
             >
               Get in touch
             </a>
             <a
               href="mailto:khairepranav246@gmail.com"
-              className="inline-flex items-center gap-2 px-6 py-3 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
+              className="inline-flex items-center gap-2 px-7 py-3.5 border border-transparent text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors rounded-full"
             >
               khairepranav246@gmail.com
             </a>

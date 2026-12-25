@@ -6,9 +6,9 @@ interface TagProps {
 export function Tag({ children, className = '' }: TagProps) {
   return (
     <span
-      className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-normal tracking-wide
-        bg-[var(--color-bg-hover)] text-[var(--color-text-muted)]
-        border border-[var(--color-border-subtle)]
+      className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium tracking-wide
+        bg-white/[0.04] text-white/65
+        border border-white/[0.1]
         ${className}`}
     >
       {children}

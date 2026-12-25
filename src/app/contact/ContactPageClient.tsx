@@ -43,7 +43,7 @@ export function ContactPageClient() {
       } else {
         setError(result.message || 'Something went wrong. Please try again.')
       }
-    } catch (err) {
+    } catch {
       setError('Network error. Please try again later.')
     } finally {
       setIsSubmitting(false)
@@ -51,9 +51,9 @@ export function ContactPageClient() {
   }
 
   return (
-    <div className="pt-24">
+    <div className="pt-28 sm:pt-32 pb-16">
       {/* Scattered display text */}
-      <section className="section-padding relative overflow-hidden">
+      <section className="section-padding pb-10 relative overflow-hidden">
         <div className="container-narrow">
           <div className="relative min-h-[40vh] flex flex-col justify-center">
             {/* Scattered words */}
@@ -162,7 +162,7 @@ export function ContactPageClient() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="py-12 text-center"
+                className="py-12 px-6 text-center rounded-2xl border border-white/[0.08] bg-[var(--color-bg-secondary)]"
               >
                 <div className="w-16 h-16 rounded-full bg-[var(--color-accent-warm)]/10 flex items-center justify-center mx-auto mb-4">
                   <Send size={24} className="text-[var(--color-accent-warm)]" />
@@ -175,7 +175,7 @@ export function ContactPageClient() {
                 </p>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-8">
+              <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-white/[0.08] bg-[var(--color-bg-secondary)] p-6 sm:p-8">
                 {error && (
                   <div className="p-4 rounded border border-red-500/30 bg-red-500/10 text-red-400 text-sm">
                     {error}

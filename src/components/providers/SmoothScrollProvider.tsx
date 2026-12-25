@@ -14,14 +14,15 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
   // ── Initialize Lenis + GSAP ticker (once) ──
   useEffect(() => {
+    ScrollTrigger.config({ ignoreMobileResize: true })
+
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.5,
     })
 
     lenisRef.current = lenis
@@ -37,6 +38,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     gsap.ticker.lagSmoothing(0)
 
     return () => {
+      lenis.off('scroll', ScrollTrigger.update)
       lenis.destroy()
       gsap.ticker.remove(raf)
       lenisRef.current = null

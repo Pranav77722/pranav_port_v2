@@ -28,6 +28,7 @@ export function ProfilePanel() {
 
     let ctx: gsap.Context
     let lenis: Lenis
+    let raf: ((time: number) => void) | undefined
 
     if (open) {
       document.body.style.overflow = 'hidden'
@@ -35,11 +36,11 @@ export function ProfilePanel() {
       // Premium Opening Animation
       gsap.fromTo(
         panel,
-        { opacity: 0, scale: 0.95, y: 40, rotationX: 15, transformPerspective: 1000 },
-        { opacity: 1, scale: 1, y: 0, rotationX: 0, duration: 0.8, ease: 'expo.out' }
+        { opacity: 0, scale: 0.96, y: 24 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'power3.out' }
       )
       
-      gsap.to(overlay, { opacity: 1, duration: 0.5, ease: 'power2.out' })
+      gsap.to(overlay, { opacity: 1, duration: 0.4, ease: 'power2.out' })
       if (overlay) overlay.style.pointerEvents = 'auto'
       if (panel) panel.style.pointerEvents = 'auto'
 
@@ -50,30 +51,24 @@ export function ProfilePanel() {
         lerp: 0.1,
       })
 
-      const raf = (time: number) => {
+      raf = (time: number) => {
         lenis.raf(time * 1000)
       }
       gsap.ticker.add(raf)
 
       // Apply scroll animations to internal elements
       ctx = gsap.context(() => {
-        const items = gsap.utils.toArray('.profile-scroll-item')
+        const items = gsap.utils.toArray<HTMLElement>('.profile-scroll-item')
         
-        items.forEach((item: any, i) => {
+        items.forEach((item, i) => {
           gsap.fromTo(item,
-            { opacity: 0, y: 30 },
+            { opacity: 0, y: 20 },
             {
               opacity: 1,
               y: 0,
-              duration: 0.6,
-              ease: 'power3.out',
-              delay: 0.1 + (i * 0.05),
-              scrollTrigger: {
-                trigger: item,
-                scroller: panel,
-                start: 'top 95%',
-                toggleActions: 'play none none reverse'
-              }
+              duration: 0.45,
+              ease: 'power2.out',
+              delay: 0.05 + (i * 0.04),
             }
           )
         })
@@ -83,8 +78,8 @@ export function ProfilePanel() {
       document.body.style.overflow = ''
       
       // Premium Closing Animation
-      gsap.to(panel, { opacity: 0, scale: 0.95, y: 30, duration: 0.4, ease: 'power3.in' })
-      gsap.to(overlay, { opacity: 0, duration: 0.4 })
+      gsap.to(panel, { opacity: 0, scale: 0.96, y: 20, duration: 0.3, ease: 'power2.in' })
+      gsap.to(overlay, { opacity: 0, duration: 0.3 })
       if (overlay) overlay.style.pointerEvents = 'none'
       if (panel) panel.style.pointerEvents = 'none'
     }
@@ -92,10 +87,8 @@ export function ProfilePanel() {
     return () => {
       document.body.style.overflow = ''
       if (ctx) ctx.revert()
-      if (lenis) {
-        gsap.ticker.remove((time: number) => lenis.raf(time * 1000))
-        lenis.destroy()
-      }
+      if (raf) gsap.ticker.remove(raf)
+      if (lenis) lenis.destroy()
     }
   }, [open])
 

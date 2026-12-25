@@ -95,12 +95,12 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
 
   return (
     <div
-      className="project-card-item flex-shrink-0 snap-center mt-4 md:mt-8 w-[75vw] md:w-[45vw] lg:w-[35vw]"
+      className="project-card-item flex-shrink-0 snap-center w-[82vw] sm:w-[60vw] md:w-[44vw] lg:w-[34vw]"
     >
       <div className="group block">
         <div
           ref={cardRef}
-          className="relative rounded-3xl border border-white/[0.06] bg-[#0a0a0f]"
+          className="relative rounded-2xl sm:rounded-3xl border border-white/[0.08] bg-[#0a0a0f] shadow-[0_12px_40px_rgba(0,0,0,0.45)] hover:border-[#00ffb3]/30 transition-colors duration-300"
           style={{
             ...tiltStyle,
             willChange: 'transform',
@@ -127,7 +127,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
           />
 
           {/* ── Card visual area (gradient only, no cover image) ── */}
-          <div className="relative aspect-[16/9] overflow-hidden rounded-t-3xl" style={{ transform: 'translateZ(0)' }}>
+          <div className="relative aspect-[16/9] overflow-hidden rounded-t-2xl sm:rounded-t-3xl" style={{ transform: 'translateZ(0)' }}>
             {/* Gradient Background only */}
             <div
               className="absolute inset-0 transition-transform duration-700 ease-out scale-110 group-hover:scale-100"
@@ -207,21 +207,21 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
           </div>
 
           {/* ── Bottom content panel ── */}
-          <div className="p-6 pb-5">
+          <div className="p-5 sm:p-6">
             {/* Category + Action Links row */}
-            <div className="flex items-center justify-between mb-3">
-              <span className="inline-block px-3 py-1 rounded-full text-[9px] font-bold tracking-[0.2em] uppercase bg-white/[0.06] border border-white/[0.08] text-white/50">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.18em] uppercase bg-white/[0.06] border border-white/[0.08] text-white/60">
                 {project.category}
               </span>
               {/* Action Links — always visible */}
               <div className="flex gap-2">
                 {project.github && (
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/[0.08] hover:border-white/25 text-white/40 hover:text-white transition-all duration-300">
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} GitHub`} className="flex items-center justify-center w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/[0.1] hover:border-white/25 text-white/50 hover:text-white transition-all duration-300">
                     <GithubIcon size={14} />
                   </a>
                 )}
                 {project.liveUrl && (
-                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-8 h-8 rounded-full bg-[#00ffb3]/[0.08] hover:bg-[#00ffb3]/20 border border-[#00ffb3]/20 hover:border-[#00ffb3]/40 text-[#00ffb3]/60 hover:text-[#00ffb3] transition-all duration-300">
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} Live Site`} className="flex items-center justify-center w-8 h-8 rounded-full bg-[#00ffb3]/[0.08] hover:bg-[#00ffb3]/20 border border-[#00ffb3]/25 hover:border-[#00ffb3]/45 text-[#00ffb3]/70 hover:text-[#00ffb3] transition-all duration-300">
                     <ExternalLink size={14} />
                   </a>
                 )}
@@ -229,16 +229,16 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
             </div>
 
             {/* Description */}
-            <p className="text-[13px] text-white/40 group-hover:text-white/60 leading-relaxed line-clamp-2 transition-colors duration-300">
+            <p className="text-[13px] text-white/50 group-hover:text-white/70 leading-relaxed line-clamp-2 transition-colors duration-300">
               {project.description}
             </p>
 
             {/* Tech tags */}
-            <div className="flex flex-wrap gap-1.5 mt-3">
+            <div className="flex flex-wrap gap-1.5 mt-4">
               {project.tags.slice(0, 4).map((tag) => (
                 <span
                   key={tag}
-                  className="px-2.5 py-1 text-[9px] font-semibold tracking-wider rounded-md bg-white/[0.04] border border-white/[0.06] text-white/30 group-hover:border-[#00ffb3]/15 group-hover:text-white/60 transition-all duration-300"
+                  className="px-2.5 py-1 text-[10px] font-semibold tracking-wider rounded-md bg-white/[0.04] border border-white/[0.08] text-white/40 group-hover:border-[#00ffb3]/20 group-hover:text-white/70 transition-all duration-300"
                 >
                   {tag}
                 </span>
@@ -339,30 +339,30 @@ export function ProjectStrip() {
       // ── Horizontal Scroll (Desktop Only) ──
       const mm = gsap.matchMedia()
       mm.add("(min-width: 768px)", () => {
-        const strip = stripRef.current
-        if (strip) {
-          gsap.to(strip, {
+        const stripEl = stripRef.current
+        if (stripEl) {
+          gsap.to(stripEl, {
             x: () => {
-              if (!strip.lastElementChild) return 0;
-              const lastChild = strip.lastElementChild as HTMLElement;
-              // Calculate exactly where the last child ends, plus 5vw for right padding buffer
-              const totalWidth = lastChild.offsetLeft + lastChild.offsetWidth + (window.innerWidth * 0.05);
-              return -(totalWidth - window.innerWidth);
+              if (!stripEl.lastElementChild) return 0
+              const lastChild = stripEl.lastElementChild as HTMLElement
+              const totalWidth = lastChild.offsetLeft + lastChild.offsetWidth + (window.innerWidth * 0.05)
+              return -Math.max(0, totalWidth - window.innerWidth)
             },
             ease: 'none',
             scrollTrigger: {
               trigger: wrapperRef.current,
-              start: 'top 15%',
+              start: 'top 12%',
               end: () => {
-                if (!strip.lastElementChild) return "+=1000";
-                const lastChild = strip.lastElementChild as HTMLElement;
-                const totalWidth = lastChild.offsetLeft + lastChild.offsetWidth;
-                return `+=${totalWidth}`; 
+                if (!stripEl.lastElementChild) return '+=1000'
+                const lastChild = stripEl.lastElementChild as HTMLElement
+                const totalWidth = lastChild.offsetLeft + lastChild.offsetWidth
+                return `+=${Math.max(600, totalWidth - window.innerWidth * 0.5)}`
               },
               pin: true,
-              scrub: true,
+              scrub: 0.6,
+              anticipatePin: 1,
               invalidateOnRefresh: true,
-            }
+            },
           })
         }
       })
@@ -371,34 +371,34 @@ export function ProjectStrip() {
     return () => ctx.revert()
   }, [])
   return (
-    <div ref={wrapperRef} className="mb-24 w-full max-w-[100vw] overflow-hidden flex flex-col items-start">
-      {/* ── Section heading (scrolls normally, NOT pinned) ── */}
+    <div ref={wrapperRef} className="mb-16 md:mb-24 w-full max-w-[100vw] overflow-hidden flex flex-col items-start">
+      {/* ── Section heading ── */}
       <div className="relative w-full" id="projects">
         {/* Ambient background */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-[30%] -left-[10%] w-[60%] h-[60%] rounded-full bg-[#00ffb3]/[0.02] blur-[120px] animate-pulse" style={{ animationDuration: '8s' }} />
-          <div className="absolute -bottom-[20%] -right-[10%] w-[50%] h-[50%] rounded-full bg-purple-500/[0.02] blur-[120px] animate-pulse" style={{ animationDuration: '12s' }} />
+          <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-[#00ffb3]/[0.025] blur-3xl" />
+          <div className="absolute -bottom-[20%] -right-[10%] w-[45%] h-[45%] rounded-full bg-purple-500/[0.02] blur-3xl" />
         </div>
 
-        <div className="container-wide pt-20 pb-10 md:pb-16 relative z-10" style={{ paddingLeft: 'clamp(1rem, 2vw, 1.5rem)' }}>
-          <div className="flex items-end justify-between">
+        <div className="container-wide pt-16 pb-6 md:pb-8 relative z-10">
+          <div className="flex items-end justify-between gap-6">
             <div>
-              <div className="ps-meta flex items-center gap-3 mb-5">
+              <div className="ps-meta flex items-center gap-3 mb-4">
                 <span className="w-10 h-px bg-gradient-to-r from-[#00ffb3]/60 to-transparent" />
-                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#00ffb3]/60" style={{ fontFamily: 'monospace' }}>
+                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#00ffb3]/70" style={{ fontFamily: 'monospace' }}>
                   Selected Work
                 </p>
-                <span className="text-[10px] text-white/15" style={{ fontFamily: 'monospace' }}>
+                <span className="text-[10px] text-white/30" style={{ fontFamily: 'monospace' }}>
                   — <span ref={counterRef}>0</span> projects
                 </span>
               </div>
-              <h2 className="ps-heading text-display-xl" style={{ lineHeight: 1.1 }}>
+              <h2 className="ps-heading text-display-xl" style={{ lineHeight: 1.08 }}>
                 Projects
               </h2>
             </div>
             <Link
               href="/projects"
-              className="ps-cta hidden md:inline-flex items-center gap-3 px-6 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#00ffb3] border border-[#00ffb3]/20 bg-[#00ffb3]/[0.03] rounded-full hover:border-[#00ffb3]/40 hover:bg-[#00ffb3]/[0.08] hover:shadow-[0_0_25px_rgba(0,255,179,0.12)] transition-all duration-400 group"
+              className="ps-cta hidden md:inline-flex items-center gap-3 px-6 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#00ffb3] border border-[#00ffb3]/25 bg-[#00ffb3]/[0.04] rounded-full hover:border-[#00ffb3]/50 hover:bg-[#00ffb3]/[0.1] hover:shadow-[0_0_25px_rgba(0,255,179,0.12)] transition-all duration-300 group"
             >
               View all projects
               <ArrowRight size={13} className="group-hover:translate-x-1.5 transition-transform duration-300" />
@@ -407,7 +407,7 @@ export function ProjectStrip() {
         </div>
       </div>
 
-      {/* ── Horizontal strip (Native CSS Scroll) ── */}
+      {/* ── Horizontal strip ── */}
       <section ref={sectionRef} className="relative w-full">
         {/* Grid background */}
         <div
@@ -422,11 +422,10 @@ export function ProjectStrip() {
         {/* Scroll Container */}
         <div
           ref={stripRef}
-          className="flex items-center gap-6 md:gap-8 pt-10 pb-10 md:pt-16 md:pb-16 w-full md:w-max overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none relative z-[1] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] will-change-transform"
+          className="flex items-center gap-6 md:gap-8 py-8 md:py-10 w-full md:w-max overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none relative z-[1] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] will-change-transform"
           style={{
-            marginTop: '3rem',
-            paddingLeft: 'calc(max(0px, (100vw - 1400px) / 2) + clamp(1rem, 2vw, 1.5rem))',
-            paddingRight: 'calc(max(0px, (100vw - 1400px) / 2) + clamp(1rem, 2vw, 1.5rem))',
+            paddingLeft: 'calc(max(0px, (100vw - 1400px) / 2) + var(--page-padding))',
+            paddingRight: 'calc(max(0px, (100vw - 1400px) / 2) + var(--page-padding))',
           }}
         >
           {projects.map((p, index) => (

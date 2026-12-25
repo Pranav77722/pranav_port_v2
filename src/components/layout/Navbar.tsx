@@ -95,7 +95,7 @@ function NavLink({ link, isActive, hoveredPath, setHoveredPath }: {
         {isActive && (
           <motion.span
             layoutId="nav-active-dot"
-            className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-emerald-400"
+            className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-emerald-400"
             style={{ boxShadow: '0 0 6px rgba(52,211,153,0.6)' }}
             transition={{ type: 'spring', bounce: 0.3, duration: 0.5 }}
           />
@@ -109,41 +109,21 @@ function NavLink({ link, isActive, hoveredPath, setHoveredPath }: {
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [hidden, setHidden] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [hoveredPath, setHoveredPath] = useState<string | null>(null)
-  const [mounted, setMounted] = useState(false)
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const navRef = useRef<HTMLElement>(null)
-  const lastScrollY = useRef(0)
   const pathname = usePathname()
 
-  // ── Scroll: hide on down, reveal on up ──
+  // ── Scroll: refine navbar glass & border state ──
   useEffect(() => {
     const handleScroll = () => {
-      const currentY = window.scrollY
-      setScrolled(currentY > 20)
-      if (currentY > lastScrollY.current && currentY > 100) {
-        setHidden(true)
-      } else {
-        setHidden(false)
-      }
-      lastScrollY.current = currentY
+      setScrolled(window.scrollY > 20)
     }
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
-
-  // ── Mount animation ──
-  useEffect(() => {
-    const timer = setTimeout(() => setMounted(true), 100)
-    return () => clearTimeout(timer)
-  }, [])
-
-  // ── Close mobile menu on route change ──
-  useEffect(() => {
-    setMenuOpen(false)
-  }, [pathname])
 
   const openProfile = () => {
     window.dispatchEvent(new CustomEvent('toggle-profile'))
@@ -153,51 +133,44 @@ export function Navbar() {
     <>
       {/* ── Navbar Container ── */}
       <motion.div
-        className="fixed left-0 right-0 w-full flex justify-center pointer-events-none z-[100] px-3 sm:px-4 md:px-6 lg:px-8 overflow-hidden"
-        initial={{ y: -80, opacity: 0 }}
+        className="fixed left-0 right-0 w-full flex justify-center pointer-events-none z-[100]"
+        initial={{ y: -24, opacity: 0 }}
         animate={{
           y: 0,
-          opacity: mounted ? 1 : 0,
+          opacity: 1,
         }}
         transition={{
-          y: { type: 'spring', stiffness: 260, damping: 30 },
-          opacity: { duration: 0.6, ease: [0.33, 1, 0.68, 1] },
+          y: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+          opacity: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
         }}
-        style={{ top: scrolled ? 6 : 12, paddingTop: 'env(safe-area-inset-top, 0px)' }}
+        style={{
+          top: scrolled ? 8 : 14,
+          paddingLeft: 'var(--page-padding)',
+          paddingRight: 'var(--page-padding)',
+          paddingTop: 'env(safe-area-inset-top, 0px)',
+        }}
       >
         <header
           ref={navRef}
-          className="pointer-events-auto relative w-full max-w-full sm:max-w-[1400px] overflow-hidden transition-all duration-500 ease-out"
+          className="pointer-events-auto relative w-full max-w-[1340px] rounded-2xl transition-all duration-300 ease-out"
         >
-          {/* ── Animated gradient border ── */}
-          <div
-            className="absolute -inset-px rounded-2xl opacity-40 transition-opacity duration-500 hidden sm:block"
-            style={{
-              background: scrolled
-                ? 'linear-gradient(135deg, rgba(52,211,153,0.3), rgba(52,211,153,0.05) 30%, transparent 60%, rgba(52,211,153,0.05) 80%, rgba(52,211,153,0.2))'
-                : 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02) 30%, transparent 60%, rgba(255,255,255,0.02) 80%, rgba(255,255,255,0.08))',
-              borderRadius: '1rem',
-              animation: 'borderRotate 8s linear infinite',
-            }}
-          />
-
-          {/* ── Glass background ── */}
+          {/* ── Glass background & crisp border ── */}
           <div
             className={cn(
-              'relative rounded-2xl transition-all duration-500 ease-out',
+              'relative rounded-2xl border transition-all duration-300 ease-out',
               scrolled
-                ? 'py-2 sm:py-2.5 px-3 sm:px-4 md:px-6 lg:px-8 bg-[#0a0a0a]/85 backdrop-blur-2xl shadow-[0_8px_40px_rgba(0,0,0,0.5),0_0_1px_rgba(255,255,255,0.05)]'
-                : 'py-2.5 sm:py-3.5 px-3 sm:px-4 md:px-6 lg:px-8 bg-[#0a0a0a]/50 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.3),0_0_1px_rgba(255,255,255,0.06)]'
+                ? 'py-2.5 px-4 sm:px-6 bg-[#0a0a0a]/90 border-emerald-500/25 backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.55)]'
+                : 'py-3 px-4 sm:px-6 bg-[#0a0a0a]/65 border-white/[0.1] backdrop-blur-lg shadow-[0_8px_28px_rgba(0,0,0,0.35)]'
             )}
           >
             {/* ── Inner top shine ── */}
-            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent rounded-t-2xl" />
+            <div className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
             {/* ── Content ── */}
-            <div className="relative flex items-center justify-between gap-2 min-w-0 overflow-hidden">
+            <div className="relative flex items-center justify-between gap-4 min-w-0">
 
               {/* ── Logo ── */}
-              <Link href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
+              <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 group shrink-0">
                 <motion.div
                   whileHover={{ scale: 1.08 }}
                   whileTap={{ scale: 0.95 }}

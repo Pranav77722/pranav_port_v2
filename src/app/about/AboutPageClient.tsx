@@ -2,17 +2,15 @@
 
 import { SplitText } from '@/components/ui/SplitText'
 import { Timeline } from '@/components/about/Timeline'
-import { RepoCards } from '@/components/about/RepoCards'
 import { timeline } from '@/data/timeline'
-import { repos } from '@/data/repos'
 import { motion } from 'framer-motion'
 import { fadeUp } from '@/lib/animations'
 
 export function AboutPageClient() {
   return (
-    <div className="pt-24">
+    <div className="pt-28 sm:pt-32 pb-12">
       {/* Hero heading */}
-      <section className="section-padding">
+      <section className="section-padding pb-12">
         <div className="container-narrow">
           <SplitText
             text="Engineering student, developer, and content creator."
@@ -25,16 +23,17 @@ export function AboutPageClient() {
       </section>
 
       {/* Bio Grid */}
-      <section className="pb-16">
+      <section className="pb-16 sm:pb-20">
         <div className="container-narrow">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             {/* My Superpower */}
             <motion.div
               variants={fadeUp}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.15 }}
               custom={0}
+              className="rounded-2xl border border-white/[0.08] bg-[var(--color-bg-secondary)] p-6 sm:p-8"
             >
               <h2 className="text-meta mb-4">My Superpower</h2>
               <p className="text-body-lg text-[var(--color-text-body)] leading-relaxed">
@@ -50,8 +49,9 @@ export function AboutPageClient() {
               variants={fadeUp}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true }}
-              custom={0.15}
+              viewport={{ once: true, amount: 0.15 }}
+              custom={0.12}
+              className="rounded-2xl border border-white/[0.08] bg-[var(--color-bg-secondary)] p-6 sm:p-8"
             >
               <h2 className="text-meta mb-4">Outside the IDE</h2>
               <p className="text-body-lg text-[var(--color-text-body)] leading-relaxed">

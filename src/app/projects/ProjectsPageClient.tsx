@@ -58,7 +58,7 @@ function ProjectPageCard({ project, index }: {
     <Link href={`/projects/${project.slug}`} className="block w-full outline-none">
       <div
         ref={cardRef}
-        className="w-full rounded-3xl overflow-hidden border border-white/[0.06] bg-[#0a0a0f] transition-all duration-500 group/card hover:border-[#00ffb3]/30 hover:shadow-[0_0_40px_rgba(0,255,179,0.08)] cursor-pointer"
+        className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-white/[0.08] bg-[#0a0a0f] shadow-[0_12px_40px_rgba(0,0,0,0.45)] transition-all duration-300 group/card hover:border-[#00ffb3]/35 hover:shadow-[0_0_40px_rgba(0,255,179,0.08)] cursor-pointer"
       >
         {/* Glow follow */}
         <div
@@ -170,43 +170,48 @@ export function ProjectsPageClient() {
     if (!containerRef.current) return
 
     const ctx = gsap.context(() => {
-      const projectRows = gsap.utils.toArray('.project-row')
-      
-      projectRows.forEach((row: any, i) => {
-        const isFirst = i === 0;
-        
-        // Animate the card
-        gsap.fromTo(row.querySelector('.project-card-col'), 
-          { y: 60, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: row,
-              start: 'top bottom',
-              toggleActions: 'play none none reverse',
-            }
-          }
-        )
+      const projectRows = gsap.utils.toArray<HTMLElement>('.project-row')
 
-        // Stagger animate the info text
-        gsap.fromTo(row.querySelectorAll('.info-item'), 
-          { y: 30, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.6,
-            stagger: 0.1,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: row,
-              start: 'top bottom',
-              toggleActions: 'play none none reverse',
+      projectRows.forEach((row) => {
+        const cardCol = row.querySelector('.project-card-col')
+        const infoItems = row.querySelectorAll('.info-item')
+
+        if (cardCol) {
+          gsap.fromTo(
+            cardCol,
+            { y: 40, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: row,
+                start: 'top 88%',
+                toggleActions: 'play none none none',
+              },
             }
-          }
-        )
+          )
+        }
+
+        if (infoItems.length > 0) {
+          gsap.fromTo(
+            infoItems,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.55,
+              stagger: 0.08,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: row,
+                start: 'top 88%',
+                toggleActions: 'play none none none',
+              },
+            }
+          )
+        }
       })
     }, containerRef)
 
@@ -214,19 +219,19 @@ export function ProjectsPageClient() {
   }, [])
 
   return (
-    <div className="pt-24 pb-24 relative" ref={containerRef}>
+    <div className="pt-28 sm:pt-32 pb-20 relative" ref={containerRef}>
       {/* ── Ambient background ── */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        <div className="absolute -top-[30%] -left-[15%] w-[50%] h-[50%] rounded-full bg-[#00ffb3]/[0.015] blur-[150px] animate-pulse" style={{ animationDuration: '10s' }} />
-        <div className="absolute -bottom-[20%] -right-[15%] w-[40%] h-[40%] rounded-full bg-purple-500/[0.015] blur-[150px] animate-pulse" style={{ animationDuration: '14s' }} />
+        <div className="absolute -top-[25%] -left-[15%] w-[45%] h-[45%] rounded-full bg-[#00ffb3]/[0.02] blur-3xl" />
+        <div className="absolute -bottom-[20%] -right-[15%] w-[40%] h-[40%] rounded-full bg-purple-500/[0.02] blur-3xl" />
       </div>
 
       {/* ── Heading ── */}
-      <section className="section-padding pb-10">
-        <div className="container-wide" style={{ paddingLeft: 'max(var(--page-padding), calc((100vw - 1200px) / 2 + var(--page-padding)))', paddingRight: 'var(--page-padding)' }}>
+      <section className="section-padding pb-12">
+        <div className="container-wide">
           <div className="flex items-center gap-3 mb-5">
             <span className="w-10 h-px bg-gradient-to-r from-[#00ffb3]/60 to-transparent" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#00ffb3]/60" style={{ fontFamily: 'monospace' }}>
+            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#00ffb3]/70" style={{ fontFamily: 'monospace' }}>
               Portfolio
             </span>
           </div>
@@ -237,8 +242,8 @@ export function ProjectsPageClient() {
             trigger="load"
             delay={0.2}
           />
-          <p className="text-lg text-white/30 mt-5 max-w-lg leading-relaxed">
-            A curated selection of projects spanning AI, web apps, blockchain, and design tools.
+          <p className="text-lg text-white/50 mt-5 max-w-xl leading-relaxed">
+            A curated selection of projects spanning AI, web apps, mobile platforms, and full-stack products.
           </p>
         </div>
       </section>
@@ -252,11 +257,10 @@ export function ProjectsPageClient() {
           return (
             <section 
               key={project.slug} 
-              className="project-row relative py-20 lg:py-32 border-t border-white/[0.04] overflow-hidden"
+              className="project-row relative py-16 lg:py-24 border-t border-white/[0.06] overflow-hidden"
             >
               <div 
-                className="container-wide grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center"
-                style={{ paddingLeft: 'max(var(--page-padding), calc((100vw - 1200px) / 2 + var(--page-padding)))', paddingRight: 'var(--page-padding)' }}
+                className="container-wide grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center"
               >
                 {/* ── Project Card Column ── */}
                 <div className={`project-card-col lg:col-span-6 ${isEven ? 'lg:order-1' : 'lg:order-2 lg:col-start-7'}`}>

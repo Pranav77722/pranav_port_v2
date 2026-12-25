@@ -14,22 +14,21 @@ export function Timeline({ items }: { items: TimelineEntry[] }) {
           variants={timelineReveal}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          className="timeline-item grid gap-x-6 pb-12"
-          style={{ gridTemplateColumns: '80px 1px 1fr' }}
+          viewport={{ once: true, amount: 0.15 }}
+          className="timeline-item grid grid-cols-[104px_1px_1fr] sm:grid-cols-[164px_1px_1fr] gap-x-5 sm:gap-x-8 pb-10 sm:pb-12 last:pb-0"
         >
           {/* Year */}
-          <div className="text-sm font-semibold text-[var(--color-text-muted)] pt-1 text-right">
+          <div className="text-xs sm:text-sm font-medium text-[var(--color-text-muted)] pt-1.5 text-right leading-snug">
             {item.year}
           </div>
 
           {/* Line + dot */}
-          <div className="relative bg-[var(--color-border)]">
-            <div className="absolute top-2 left-1/2 -translate-x-1/2 w-[7px] h-[7px] rounded-full bg-[var(--color-text-primary)]" />
+          <div className="relative bg-white/[0.12]">
+            <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.4)]" />
           </div>
 
           {/* Content */}
-          <div>
+          <div className="rounded-xl border border-white/[0.08] bg-[var(--color-bg-secondary)] p-5 sm:p-6">
             <h3
               className="text-lg text-[var(--color-text-primary)]"
               style={{ fontFamily: 'var(--font-display)' }}

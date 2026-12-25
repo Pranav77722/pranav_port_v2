@@ -256,7 +256,7 @@ export function AboutIntro() {
 
   return (
     <section ref={ref} className="section-padding relative overflow-hidden" id="about">
-      <div className="container-wide" style={{ paddingLeft: 'clamp(1rem, 2vw, 1.5rem)' }}>
+      <div className="container-wide">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
           {/* ── Left: Text Content ── */}
@@ -267,7 +267,7 @@ export function AboutIntro() {
             </h2>
 
             {/* Body text + CTA */}
-            <div className="intro-body mt-10 opacity-0">
+            <div className="intro-body mt-8 opacity-0">
               <p className="text-body-lg text-[var(--color-text-body)] max-w-lg">
                 Passionate about software engineering, artificial intelligence, and emerging technologies.
                 I develop modern applications and intelligent systems that solve real-world problems
@@ -276,7 +276,7 @@ export function AboutIntro() {
             </div>
             <Link
               href="/about"
-              className="intro-cta group inline-flex items-center gap-3 mt-8 px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-emerald-400 border border-emerald-500/25 bg-emerald-500/5 rounded-full hover:border-emerald-400/50 hover:bg-emerald-500/10 hover:text-emerald-300 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(52,211,153,0.15)] opacity-0"
+              className="intro-cta group inline-flex items-center gap-3 mt-8 px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-emerald-400 border border-emerald-500/30 bg-emerald-500/5 rounded-full hover:border-emerald-400/60 hover:bg-emerald-500/10 hover:text-emerald-300 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(52,211,153,0.15)] opacity-0"
             >
               About me
               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />
@@ -284,7 +284,7 @@ export function AboutIntro() {
           </div>
 
           {/* ── Right: Interactive Particle Canvas ── */}
-          <div className="relative w-full aspect-square lg:aspect-auto lg:h-[500px] rounded-2xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
+          <div className="relative w-full aspect-square lg:aspect-auto lg:h-[480px] rounded-2xl overflow-hidden border border-white/[0.08] bg-[var(--color-bg-secondary)] shadow-[0_12px_40px_rgba(0,0,0,0.4)]">
             {/* Subtle grid background */}
             <div
               className="absolute inset-0 opacity-[0.04] pointer-events-none"

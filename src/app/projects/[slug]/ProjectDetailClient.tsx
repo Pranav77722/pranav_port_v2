@@ -3,16 +3,15 @@
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { fadeUp } from '@/lib/animations'
-import { SplitText } from '@/components/ui/SplitText'
 import { Tag } from '@/components/ui/Tag'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import type { Project } from '@/data/projects'
 
 export function ProjectDetailClient({ project }: { project: Project }) {
   return (
-    <div className="pt-24">
+    <div className="pt-28 sm:pt-32 pb-16">
       {/* Back link */}
-      <div className="container-narrow pt-8">
+      <div className="container-narrow pt-4">
         <Link
           href="/projects"
           className="inline-flex items-center gap-2 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
@@ -23,7 +22,7 @@ export function ProjectDetailClient({ project }: { project: Project }) {
       </div>
 
       {/* Header */}
-      <section className="section-padding pb-0">
+      <section className="section-padding pb-8">
         <div className="container-narrow">
           <div className="flex items-center gap-3 mb-2">
             <Tag>{project.category}</Tag>
@@ -51,11 +50,11 @@ export function ProjectDetailClient({ project }: { project: Project }) {
       </section>
 
       {/* Details */}
-      <section className="section-padding">
+      <section className="section-padding pt-6">
         <div className="container-narrow">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
             {/* Tech Stack */}
-            <div>
+            <div className="rounded-2xl border border-white/[0.08] bg-[var(--color-bg-secondary)] p-6 h-fit">
               <h3 className="text-meta mb-4">Technologies</h3>
               <div className="flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
@@ -65,7 +64,7 @@ export function ProjectDetailClient({ project }: { project: Project }) {
             </div>
 
             {/* Description & Links */}
-            <div className="md:col-span-2">
+            <div className="md:col-span-2 rounded-2xl border border-white/[0.08] bg-[var(--color-bg-secondary)] p-6 sm:p-8">
               <h3 className="text-meta mb-4">Overview</h3>
               <p className="text-body text-[var(--color-text-body)] leading-relaxed whitespace-pre-line">
                 {project.fullDescription || `${project.description} This project showcases a blend of technical expertise and design sensibility, delivering an experience that is both functional and visually compelling. Built with attention to performance, accessibility, and clean architecture.`}

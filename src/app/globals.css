@@ -100,29 +100,29 @@
 }
 
 /* ── Base Reset & Global Styles ── */
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  scroll-behavior: auto; /* Lenis handles smooth scrolling */
-  overflow-x: hidden;
-}
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto; /* Lenis handles smooth scrolling */
+    overflow-x: clip;
+  }
 
-body {
-  font-family: var(--font-body);
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-body);
-  line-height: 1.6;
-  overflow-x: hidden;
-  min-height: 100vh;
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-body);
+    line-height: 1.65;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
 }
 
 /* Hide default cursor when custom cursor is active */
@@ -174,65 +174,91 @@ body.custom-cursor-active [role="button"] {
   outline-offset: 2px;
 }
 
-/* ── Typography Utility Classes ── */
-.text-display-hero {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 8vw, 7rem);
-  font-weight: 300;
-  line-height: 1.0;
-  letter-spacing: -0.03em;
-  color: var(--color-text-primary);
-}
+/* ── Typography & Layout Component Classes ── */
+@layer components {
+  .text-display-hero {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary);
+  }
 
-.text-display-xl {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 4.5rem);
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--color-text-primary);
-}
+  .text-display-xl {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
 
-.text-display-lg {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4vw, 3.5rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  color: var(--color-text-primary);
-}
+  .text-display-lg {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--color-text-primary);
+  }
 
-.text-display-md {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.5vw, 2rem);
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--color-text-primary);
-}
+  .text-display-md {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.5vw, 2rem);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--color-text-primary);
+  }
 
-.text-body-lg {
-  font-family: var(--font-body);
-  font-size: 1.125rem;
-  font-weight: 400;
-  line-height: 1.7;
-  color: var(--color-text-body);
-}
+  .text-body-lg {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--color-text-body);
+  }
 
-.text-body {
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.6;
-  color: var(--color-text-body);
-}
+  .text-body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--color-text-body);
+  }
 
-.text-meta {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+  .text-meta {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  /* ── Section Spacing & Containers ── */
+  .section-padding {
+    padding-top: clamp(3.5rem, 8vh, 6.5rem);
+    padding-bottom: clamp(3.5rem, 8vh, 6.5rem);
+  }
+
+  .container-narrow {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--page-padding);
+    padding-right: var(--page-padding);
+  }
+
+  .container-wide {
+    width: 100%;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--page-padding);
+    padding-right: var(--page-padding);
+  }
 }
 
 /* ── Animation Utilities ── */
@@ -255,16 +281,16 @@ body.custom-cursor-active [role="button"] {
   will-change: transform;
 }
 
-/* ── Noise Texture Overlay ── */
+/* ── Subtle Ambient Texture (GPU-friendly) ── */
 .noise-overlay::after {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.02;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  opacity: 0.25;
   pointer-events: none;
   z-index: 9998;
-  mix-blend-mode: overlay;
 }
 
 /* ── Gradient Utilities ── */
@@ -292,40 +318,24 @@ body.custom-cursor-active [role="button"] {
 }
 
 /* ── Link Underline Animation ── */
-.link-underline {
-  position: relative;
-  text-decoration: none;
-}
-.link-underline::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--color-text-primary);
-  transition: width 0.35s var(--ease-out-expo);
-}
-.link-underline:hover::after {
-  width: 100%;
-}
-
-/* ── Section Spacing ── */
-.section-padding {
-  padding-top: clamp(4rem, 10vh, 8rem);
-  padding-bottom: clamp(4rem, 10vh, 8rem);
-}
-
-.container-narrow {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--page-padding);
-}
-
-.container-wide {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 var(--page-padding);
+@layer components {
+  .link-underline {
+    position: relative;
+    text-decoration: none;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--color-text-primary);
+    transition: width 0.35s var(--ease-out-expo);
+  }
+  .link-underline:hover::after {
+    width: 100%;
+  }
 }
 
 /* ── Preloader Styles ── */

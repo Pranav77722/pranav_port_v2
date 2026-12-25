@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollIndicator } from '@/components/ui/ScrollIndicator'
@@ -105,7 +106,7 @@ export function Hero() {
   }, [])
 
   return (
-    <section ref={ref} className="relative h-screen w-full flex flex-col items-start justify-center overflow-hidden">
+    <section ref={ref} className="relative min-h-screen w-full flex flex-col items-start justify-center overflow-x-clip py-28 md:py-32">
       {/* Spline Web Component Script */}
       <Script type="module" src="https://unpkg.com/@splinetool/viewer@1.0.51/build/spline-viewer.js" strategy="afterInteractive" />
 
@@ -144,25 +145,25 @@ export function Hero() {
       />
 
       {/* Left-aligned content with proper container constraint */}
-      <div className="relative z-20 w-full container-wide flex flex-col items-start text-left pointer-events-none mt-16 md:mt-0">
+      <div className="relative z-20 w-full container-wide flex flex-col items-start text-left pointer-events-none">
 
         {/* Terminal-style status line */}
-        <div className="hero-terminal-line flex items-center gap-3 mb-12 overflow-hidden">
-          <span className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/5 whitespace-nowrap">
+        <div className="hero-terminal-line flex items-center gap-3 mb-8 sm:mb-10 overflow-hidden">
+          <span className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/5 whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
             <span className="text-[10px] tracking-[0.2em] uppercase text-emerald-400/90 whitespace-nowrap"
               style={{ fontFamily: 'monospace' }}>
               Available for work
             </span>
           </span>
-          <span className="hidden md:inline text-[10px] tracking-wider text-[var(--color-text-subtle)] whitespace-nowrap"
+          <span className="hidden md:inline text-[10px] tracking-wider text-[var(--color-text-muted)] whitespace-nowrap"
             style={{ fontFamily: 'monospace' }}>
-            // portfolio v2.0
+            {'// portfolio v2.0'}
           </span>
-          <span className="hidden md:flex items-center gap-2 text-[10px] tracking-wider text-[var(--color-text-subtle)] whitespace-nowrap"
+          <span className="hidden md:flex items-center gap-2 text-[10px] tracking-wider text-[var(--color-text-muted)] whitespace-nowrap"
             style={{ fontFamily: 'monospace' }}>
             <span>•</span>
-            <LiveClock timezone="Asia/Kolkata" label="IST" className="text-[var(--color-text-subtle)] m-0 leading-none" />
+            <LiveClock timezone="Asia/Kolkata" label="IST" className="text-[var(--color-text-muted)] m-0 leading-none" />
           </span>
         </div>
 
@@ -202,10 +203,10 @@ export function Hero() {
         </div>
 
         {/* CTA Buttons */}
-        <div className="hero-cta-group mt-14 flex flex-wrap items-center gap-6 pointer-events-auto">
-          <a
+        <div className="hero-cta-group mt-10 sm:mt-12 flex flex-wrap items-center gap-4 sm:gap-6 pointer-events-auto">
+          <Link
             href="/projects"
-            className="group relative inline-flex items-center gap-3 px-8 py-4 bg-emerald-400 text-black text-xs font-bold tracking-[0.15em] uppercase rounded-full hover:bg-emerald-300 transition-all duration-300 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:shadow-[0_0_30px_rgba(52,211,153,0.6)] hover:-translate-y-1 overflow-hidden"
+            className="group relative inline-flex items-center gap-3 px-7 py-3.5 bg-emerald-400 text-black text-xs font-bold tracking-[0.15em] uppercase rounded-full hover:bg-emerald-300 transition-all duration-300 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:shadow-[0_0_30px_rgba(52,211,153,0.6)] hover:-translate-y-0.5 overflow-hidden"
           >
             <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:animate-[shimmer_1s_infinite]" />
             <span className="relative z-10 w-2 h-2 rounded-full bg-black animate-pulse" />
@@ -213,19 +214,19 @@ export function Hero() {
             <svg className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
             </svg>
-          </a>
-          <a
+          </Link>
+          <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 border border-emerald-500/30 bg-emerald-500/5 text-xs text-emerald-400/90 tracking-[0.15em] uppercase rounded-full hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 transition-all duration-300 hover:-translate-y-1 hover:shadow-[inset_0_0_20px_rgba(16,185,129,0.15),0_0_15px_rgba(16,185,129,0.2)]"
+            className="inline-flex items-center gap-2 px-7 py-3.5 border border-emerald-500/35 bg-emerald-500/5 text-xs text-emerald-400/90 tracking-[0.15em] uppercase rounded-full hover:border-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_0_20px_rgba(16,185,129,0.15),0_0_15px_rgba(16,185,129,0.2)]"
           >
             Let&apos;s Talk
-          </a>
+          </Link>
         </div>
 
         {/* Stats bar */}
-        <div className="hero-stats mt-20 flex items-center gap-10 md:gap-16">
+        <div className="hero-stats mt-14 sm:mt-16 flex items-center gap-8 sm:gap-12 md:gap-16">
           {[
-            { value: '5+', label: 'Projects' },
+            { value: '7+', label: 'Projects' },
             { value: 'Fresher', label: 'Experience' },
             { value: '∞', label: 'Curiosity' },
           ].map((stat) => (
@@ -234,7 +235,7 @@ export function Hero() {
                 style={{ fontFamily: 'var(--font-display)' }}>
                 {stat.value}
               </span>
-              <span className="text-[10px] tracking-[0.2em] uppercase text-[var(--color-text-subtle)] mt-2"
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[var(--color-text-muted)] mt-1.5"
                 style={{ fontFamily: 'monospace' }}>
                 {stat.label}
               </span>
