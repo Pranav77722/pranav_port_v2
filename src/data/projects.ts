@@ -165,6 +165,65 @@ export const projects: Project[] = [
       'Scalable Architecture: Designed to manage multiple concurrent calls reliably and efficiently.'
     ],
     galleryImages: []
+  },
+  {
+    slug: 'agrivision-ai',
+    title: 'Agrivision AI+',
+    category: 'AI & AgriTech',
+    description: 'ML-powered crop pathology, Grad-CAM explainability, yield forecasting, and multilingual agronomic advisory platform for Indian farmers.',
+    tags: ['React Native', 'Expo', 'FastAPI', 'ONNX Runtime', 'Firebase', 'Cloudinary'],
+    images: ['#052e16', '#14532d', '#166534', '#16a34a', '#22c55e'],
+    gradient: 'linear-gradient(135deg, #052e16 0%, #16a34a 100%)',
+    status: 'live',
+    featured: true,
+    github: 'https://github.com/Pranav77722/Agrivision-AI',
+    url: 'https://github.com/Pranav77722/Agrivision-AI/releases/tag/v1.0.1',
+    metrics: [
+      { label: 'Platform', value: 'Mobile & FastAPI' },
+      { label: 'Disease Classes', value: '133 Classes' },
+    ],
+    fullDescription: 'Agrivision AI+ is a full-stack mobile and FastAPI precision agriculture application built for Indian farmers. Farmers can capture or pick a crop photo, verify botanical foliage before inference, diagnose crop diseases via a 133-class ONNX classifier paired with multimodal vision enrichment, inspect zoomable Grad-CAM lesion heatmaps, save or share illustrated PDF advisory reports, forecast harvest yield, scan for pests, and consult the 24x7 Kisan Advisor in English, Marathi, and Hindi — synced across devices with Firebase Auth, Firestore, and Cloudinary.',
+    features: [
+      '133-Class ML Disease Pipeline: Foliage pre-validation with OpenCV ExG/YCrCb, Sarox RepViT ONNX classification, and multimodal vision enrichment.',
+      'Interactive Grad-CAM & Severity: Zoomable lesion heatmaps and chlorophyll vs. necrotic leaf-area severity segmentation.',
+      'PDF Advisory Reports & Sharing: On-device A4 PDF generation embedding crop photos, Grad-CAM heatmaps, and organic/chemical treatment plans.',
+      'Field Tools & Cloud Sync: Pest scanner, XGBoost/Random Forest yield forecaster, GPS Open-Meteo weather advisories, 24x7 Kisan Advisor, and Firebase + Cloudinary sync.'
+    ],
+    galleryImages: [
+      '/projects/agrivision-ai/agrivision-logo.png',
+      '/projects/agrivision-ai/tomato-bacterial-spot.jpg',
+      '/projects/agrivision-ai/tomato-leaf-mold.jpg',
+      '/projects/agrivision-ai/tomato-powdery-mildew.jpg'
+    ]
+  },
+  {
+    slug: 'susampann-foods',
+    title: 'Susampann Foods',
+    category: 'E-Commerce Platform',
+    description: 'Bilingual e-commerce storefront and real-time admin dashboard for handcrafted Maharashtrian dryfruit laddoos, rolls, and festive gift boxes.',
+    tags: ['React', 'TypeScript', 'Tailwind', 'Firebase', 'Razorpay', 'Vite'],
+    images: ['#451a03', '#78350f', '#b45309', '#d97706', '#f59e0b'],
+    gradient: 'linear-gradient(135deg, #451a03 0%, #d97706 100%)',
+    status: 'live',
+    featured: true,
+    liveUrl: 'https://susampannfoods.com/',
+    metrics: [
+      { label: 'Platform', value: 'Web & Admin' },
+      { label: 'Payments', value: 'Razorpay & COD' },
+    ],
+    fullDescription: 'Susampann Foods is a full-stack e-commerce platform built for authentic handcrafted Maharashtrian dryfruit laddoos, dry fruit rolls, and curated festive gift boxes. Engineered with React, TypeScript, Tailwind CSS, and Framer Motion, it delivers a bilingual English and Marathi shopping experience powered by Bhashini AI, alongside Firebase Authentication with single-session security, Cloud Firestore real-time product and order management, Razorpay checkout, and a dedicated admin dashboard.',
+    features: [
+      'Storefront & Smart Cart: Product catalog with category filtering, curated gift box packs, wishlist, cart drawer, and free delivery threshold calculation.',
+      'Bilingual Localization (EN / MR): Seamless English and Marathi UI and content translation using LanguageContext and Bhashini AI.',
+      'Payments & Checkout: Integrated Razorpay online checkout, Cash on Delivery (COD), and Zod-validated order forms.',
+      'Admin Dashboard & Cloud Firestore: Real-time order management, catalog CRUD, offer controls, and single-session Firebase Auth guard.'
+    ],
+    galleryImages: [
+      '/projects/susampann-foods/home.png',
+      '/projects/susampann-foods/shop.png',
+      '/projects/susampann-foods/categories.png',
+      '/projects/susampann-foods/about.png'
+    ]
   }
 ]
 
